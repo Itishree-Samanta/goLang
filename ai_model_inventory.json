@@ -1,0 +1,45 @@
+[
+  {
+    "id": "AIBOM-GO-001",
+    "model_name": "sentiment-demo-linear-model",
+    "framework": "custom-go",
+    "model_type": "text-classification",
+    "version": "0.1.0",
+    "source": "local-test-fixture",
+    "model_uri": "models/sentiment-model.bin",
+    "serialization_format": "gob",
+    "language": "go",
+    "security_test_findings": [
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "file": "security_test_fixtures.go",
+        "evidence": "Fake test-only API key constant is embedded in source."
+      },
+      {
+        "type": "weak_hash",
+        "severity": "medium",
+        "file": "security_test_fixtures.go",
+        "evidence": "MD5 is used to generate a model fingerprint."
+      },
+      {
+        "type": "tls_certificate_validation_disabled",
+        "severity": "high",
+        "file": "security_test_fixtures.go",
+        "evidence": "InsecureSkipVerify is set to true."
+      },
+      {
+        "type": "path_traversal_risk",
+        "severity": "medium",
+        "file": "security_test_fixtures.go",
+        "evidence": "A caller-supplied path segment is joined without validation."
+      },
+      {
+        "type": "overly_permissive_file_mode",
+        "severity": "medium",
+        "file": "security_test_fixtures.go",
+        "evidence": "Model artifact is written with mode 0777."
+      }
+    ]
+  }
+]
